@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="title">🍅 番茄钟</div>
+
+    <!-- 模式切换 -->
+    <div id="mode-selector">
+      <button class="mode-btn active" data-mode="work" data-duration="25">工作 25分钟</button>
+      <button class="mode-btn" data-mode="shortBreak" data-duration="5">短休 5分钟</button>
+      <button class="mode-btn" data-mode="longBreak" data-duration="15">长休 15分钟</button>
+    </div>
+
+    <!-- 计时器圆环 -->
+    <div id="timer-container">
+      <svg id="progress-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="85"></circle>
+        <circle id="ring-progress" cx="100" cy="100" r="85"></circle>
+      </svg>
+      <div id="timer-display">25:00</div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div id="controls">
+      <button id="btn-start" class="ctrl-btn primary">开始</button>
+      <button id="btn-reset" class="ctrl-btn">重置</button>
+    </div>
+
+    <!-- 统计信息 -->
+    <div id="stats">
+      <div class="stat-item">
+        <span class="stat-label">今日番茄</span>
+        <span id="stat-today" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">当前轮次</span>
+        <span id="stat-round" class="stat-value">1</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

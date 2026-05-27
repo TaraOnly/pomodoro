@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  background: #0f0f1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+
+#app {
+  width: 380px;
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e0e0e0;
+  padding: 24px 20px 32px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ff6b6b;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+/* 模式选择 */
+#mode-selector {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 4px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+}
+
+.mode-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #888;
+  background: transparent;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.mode-btn:hover {
+  color: #ccc;
+  background: rgba(255,255,255,0.05);
+}
+
+.mode-btn.active {
+  background: #ff6b6b;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+}
+
+/* 计时器 */
+#timer-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-top: 32px;
+}
+
+#progress-ring {
+  width: 200px;
+  height: 200px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 6;
+}
+
+#ring-progress {
+  fill: none;
+  stroke: #ff6b6b;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 534.07;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+#timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,107,107,0.3);
+}
+
+/* 控制按钮 */
+#controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.ctrl-btn {
+  width: 100px;
+  height: 44px;
+  border: none;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  letter-spacing: 1px;
+}
+
+.ctrl-btn.primary {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(255,107,107,0.35);
+}
+
+.ctrl-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,107,107,0.45);
+}
+
+.ctrl-btn.primary:active {
+  transform: translateY(0);
+}
+
+.ctrl-btn:not(.primary) {
+  background: rgba(255,255,255,0.06);
+  color: #888;
+}
+
+.ctrl-btn:not(.primary):hover {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+}
+
+/* 统计 */
+#stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* 番茄完成动画 */
+@keyframes pop {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+#timer-display.completed {
+  animation: pop 0.5s ease;
+}
